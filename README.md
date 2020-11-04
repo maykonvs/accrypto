@@ -32,3 +32,57 @@ gcc <source.c> -lwolfssl -o <output.out>
 ### Windows
 
 Ainda não testei este projeto no Windows, portanto não tenho o passo-a-passo para ele.
+
+## Gerando as chaves
+
+As chaves de (des)encriptação estão comitadas no repositório, porém é possível gerar novas chaves para fazer os testes dos algoritmos. Eu ainda não fiz uma forma dautomática de substituição das chaves e nem uma forma de passá-las por parâmetro, portanto o processo é manual, e acusará modificações nos arquivos do repositório, logo, após os testes, desfaça as modificações no git (`git checkout .`).
+
+Está no planejamento fazer comandos de gerenciamento que possam gerar chaves e também fazer uma forma de passar por parâmetros de compilação quais chaves se deseja utilizar nos testes.
+
+### Formato das chaves
+
+É mostrado abaixo como gerar as chaves no formato "pem" e no formato "der", porém é necessário apenas o "der", que é de onde os bytes são pegos para serem colocados nos arrays dos headers (para mais detalhes veja a seção Headers). As chaves "pem" ficam para testes de outros algoritmos com outras bibliotecas, que utilizem esse formato.
+
+### RSA
+
+Os comandos abaixo geram as chaves no formato "pem".
+
+```shell
+openssl genrsa -out private.pem 512
+openssl rsa -in private.pem -outform PEM -pubout -out public.pem
+```
+
+Para convertê-las para o formato "der" basta rodar os comandos abaixo substituindo os nomes dos arquivos pelos gerados nos comandos anteriores.
+
+```shell
+openssl rsa -inform pem -in private.pem -outform der -out private.der
+openssl rsa -inform pem -pubin -in public.pem -outform der -pubout -out public.der
+```
+
+### ECC
+
+Os comandos abaixo geram as chaves no formato "pem".
+
+```shell
+openssl ecparam -name secp256k1 -genkey -out private.pem
+openssl ec -in private.pem -pubout -out public.pem
+```
+
+Para convertê-las para o formato "der" basta rodar os comandos abaixo substituindo os nomes dos arquivos pelos gerados nos comandos anteriores.
+
+```shell
+openssl ec -inform pem -in private.pem -outform der -out private.der
+openssl ec -inform pem -pubin -in public.pem -outform der -pubout -out public.der
+```
+
+É importante observar que no caso do ECC são necessárias chaves públicas e privadas tanto para o elemento que está enviando a mensagem quanto para o elemento que está recebendo a mensagem, totalizando assim 4 chaves.
+
+### Headers
+
+Apenas gerar os arquivos chaves "der" não é o suficiente para os algoritmos passarem a utilizá-los. Agora é preciso pegar os bytes deles através de qualquer hex-editor e então copiá-los e colocá-los nos arrays específicos dentro dos headers (rsa_keys.h para os algoritmos de rsa e ecc_keys.h para os algoritmos de ecc).
+
+Este processo é feito manualmente.
+
+### Verificação das chaves
+
+Para verificar se as chaves são válidas pode-se compilar e rodar os testes rsa_keys_test.c e ecc_keys_test.c.

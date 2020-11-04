@@ -2,7 +2,7 @@ Projeto para teste comparativo de performance entre os métodos de criptografia 
 
 ## Instalando o wolfssl
 
-Os algoritmos utilizados para comparação de performance entre os métodos de criptotrafia e hash são os disponíveis na biblioteca wolfssl. Portanto é necessário instalá-lo, processo que é descrito em https://www.wolfssl.com/docs/wolfssl-manual/ch2/, porém algumas configurações diferentes das padrões são necessárias, então siga os passos descritos na seção do sistema operacional que será utilizado:
+Os algoritmos utilizados para comparação de performance entre os métodos de criptotrafia e hash são os disponíveis na biblioteca wolfssl. Portanto é necessário instalá-la, processo que é descrito em https://www.wolfssl.com/docs/wolfssl-manual/ch2/. Porém algumas configurações diferentes das padrões são necessárias, então siga os passos descritos na seção do sistema operacional que será utilizado:
 
 ### macOS e Linux
 
@@ -26,8 +26,10 @@ Para compilar o rodar os algoritmos de teste basta seguir os passos para o siste
 
 ### macOS e Linux
 
+```shell
 gcc <source.c> -lwolfssl -o <output.out>
 ./<output.out>
+```
 
 ### Windows
 
@@ -35,7 +37,7 @@ Ainda não testei este projeto no Windows, portanto não tenho o passo-a-passo p
 
 ## Gerando as chaves
 
-As chaves de (des)encriptação estão comitadas no repositório, porém é possível gerar novas chaves para fazer os testes dos algoritmos. Eu ainda não fiz uma forma dautomática de substituição das chaves e nem uma forma de passá-las por parâmetro, portanto o processo é manual, e acusará modificações nos arquivos do repositório, logo, após os testes, desfaça as modificações no git (`git checkout .`).
+As chaves de (des)encriptação estão comitadas no repositório, porém é possível gerar novas chaves para fazer os testes dos algoritmos. Eu ainda não fiz uma forma automática de substituição das chaves e nem uma forma de passá-las por parâmetro, portanto o processo é manual, e acusará modificações nos arquivos do repositório, logo, após os testes, desfaça as modificações no git (`git checkout .`).
 
 Está no planejamento fazer comandos de gerenciamento que possam gerar chaves e também fazer uma forma de passar por parâmetros de compilação quais chaves se deseja utilizar nos testes.
 

@@ -27,11 +27,11 @@ int main()
     }
 
     byte out[128];
-    RNG rng;
+
+    RNG encryptRng;
+    wc_InitRng(&encryptRng);
     
-    wc_InitRng(&rng);
-    
-    int outLen = wc_RsaPublicEncrypt(payload, sizeof(payload), out, sizeof(out), &rsaPublicKey, &rng);
+    int outLen = wc_RsaPublicEncrypt(payload, sizeof(payload), out, sizeof(out), &rsaPublicKey, &encryptRng);
 
     if(outLen < 0)
     {
@@ -43,8 +43,11 @@ int main()
     RsaKey rsaPrivateKey;
     idx = 0;
 
+    RNG decryptRng;
+    wc_InitRng(&decryptRng);
+    
     wc_InitRsaKey(&rsaPrivateKey, NULL);
-    wc_RsaSetRNG(&rsaPrivateKey, &rng);
+    wc_RsaSetRNG(&rsaPrivateKey, &decryptRng);
     validKey = wc_RsaPrivateKeyDecode(rsa_private_key, &idx, &rsaPrivateKey, sizeof(rsa_private_key));
 
     if(validKey != 0)

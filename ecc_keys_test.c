@@ -48,9 +48,9 @@ int main()
         return -1;
     }
 
-    RNG rng;
-    wc_InitRng(&rng);
-    wc_ecc_set_rng(&eccPrivateKeySender, &rng);
+    RNG encryptRng;
+    wc_InitRng(&encryptRng);
+    wc_ecc_set_rng(&eccPrivateKeySender, &encryptRng);
 
     byte out[128];
     word32 outSz = sizeof(out);
@@ -93,7 +93,9 @@ int main()
         return -1;
     }
 
-    wc_ecc_set_rng(&eccPrivateKeyReceiver, &rng);
+    RNG decryptRng;
+    wc_InitRng(&decryptRng);
+    wc_ecc_set_rng(&eccPrivateKeyReceiver, &decryptRng);
 
     byte plain[128];
     word32 plainSz = sizeof(plain);

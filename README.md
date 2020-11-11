@@ -22,7 +22,7 @@ Ainda não testei o sistema no Windows portanto não tenho os passos de instala�
 
 ## Compilando e rodando os algoritmos de teste
 
-Para compilar o rodar os algoritmos de teste basta seguir os passos para o sistema operacional que está sendo utilizado.
+Para compilar o rodar os algoritmos de teste basta seguir os passos para o sistema operacional que está sendo utilizado ou os passos para criar uma imagem e um container docker.
 
 ### macOS e Linux
 
@@ -34,6 +34,13 @@ gcc <source.c> -lwolfssl -o <output.out>
 ### Windows
 
 Ainda não testei este projeto no Windows, portanto não tenho o passo-a-passo para ele.
+
+### Docker
+
+```shell
+docker build --tag <tag_img:tag_ver> .
+docker run -dit --name <container_name> <tag_img:tag_ver>
+```
 
 ## Gerando as chaves
 

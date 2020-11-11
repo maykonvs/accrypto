@@ -39,7 +39,7 @@ Ainda não testei este projeto no Windows, portanto não tenho o passo-a-passo p
 
 ```shell
 docker build --tag <tag_img:tag_ver> .
-docker run -dit --name <container_name> <tag_img:tag_ver>
+docker run -dit -v "$PWD":/usr/local/src/accrypto --name <container_name> <tag_img:tag_ver>
 ```
 
 ## Gerando as chaves

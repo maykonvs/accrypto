@@ -11,7 +11,7 @@ WORKDIR /usr/local/src/wolfssl
 # Removendo a pasta git pois ela leva a erros na configuração/compilação da biblioteca
 # RUN rm -rf .git
 RUN ./autogen.sh
-RUN ./configure --host=arm-linux CC=arm-linux-gnueabihf-gcc LD=arm-linux-gnueabihf-ld AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib --prefix='/usr/arm-linux-gnueabihf/' --enable-ecccustcurves --enable-eccencrypt CFLAGS=-DHAVE_ECC_KOBLITZ CPPFLAGS="-I./"
+RUN ./configure --host=arm-linux CC=arm-linux-gnueabihf-gcc LD=arm-linux-gnueabihf-ld AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib --prefix='/usr/arm-linux-gnueabihf/' --enable-static --enable-ecccustcurves --enable-eccencrypt CFLAGS=-DHAVE_ECC_KOBLITZ CPPFLAGS="-I./"
 RUN make
 RUN make install
 RUN ldconfig

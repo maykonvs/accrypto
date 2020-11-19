@@ -1,4 +1,4 @@
-FROM gem5/gem5:latest
+FROM gem5:latest
 
 RUN apt-get update
 RUN apt-get install -y subversion gcc-arm-linux-gnueabihf autoconf libtool

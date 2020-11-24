@@ -37,9 +37,29 @@ Ainda não testei este projeto no Windows, portanto não tenho o passo-a-passo p
 
 ### Docker
 
+Para o docker primeiro é necessário construir as imagens e os containers:
+
 ```shell
 docker build --tag <tag_img:tag_ver> .
 docker run -dit -v "$PWD":/usr/local/src/accrypto --name <container_name> <tag_img:tag_ver>
+```
+
+Após isto é possível anexar um shell no container e então compilar os algoritmos. Para compilar os algoritmos de teste de hash (sha*.c) rode os comandos abaixo.
+
+```shell
+arm-linux-gnueabihf-gcc --static <source.c> -lwolfssl -o <output.out>
+```
+
+Para compilar os algoritmos de encriptação (ecc*.c e rsa*.c) rode os comandos abaixo.
+
+```shell
+arm-linux-gnueabihf-gcc --static <source.c> -lwolfssl -lm -lpthread -o <output.out>
+```
+
+Após a compilação é possível rodar as simulações utilizando o gem5:
+
+```shell
+../gem5/build/ARM/gem5.opt ../gem5/configs/example/arm/starter_se.py --cpu="minor" <output.out>
 ```
 
 ## Gerando as chaves

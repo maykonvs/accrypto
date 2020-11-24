@@ -145,3 +145,9 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+
+# Arquivos do projeto
+
+# Pasta de saída gem5
+m5out/

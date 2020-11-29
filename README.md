@@ -62,6 +62,12 @@ Após a compilação é possível rodar as simulações utilizando o gem5:
 ../gem5/build/ARM/gem5.opt ../gem5/configs/example/arm/starter_se.py --cpu="minor" <output.out>
 ```
 
+Para fazer a simulação pegando os dados de benchmarkÇ
+
+```shell
+../gem5/build/ARM/gem5.opt -d se_results/<output> ../gem5/configs/example/arm/starter_se.py --cpu="minor" <output.out>
+```
+
 ## Gerando as chaves
 
 As chaves de (des)encriptação estão comitadas no repositório, porém é possível gerar novas chaves para fazer os testes dos algoritmos. Eu ainda não fiz uma forma automática de substituição das chaves e nem uma forma de passá-las por parâmetro, portanto o processo é manual, e acusará modificações nos arquivos do repositório, logo, após os testes, desfaça as modificações no git (`git checkout .`).

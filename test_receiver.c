@@ -10,7 +10,7 @@
 #endif
 
 #define DATA_SIZE 256
-#define EXTRA_DATA_SIZE 64
+#define EXTRA_DATA_SIZE 128
 #define HASH_SIZE   64
 
 int main()
@@ -52,22 +52,15 @@ int main()
 #endif
 
 #ifdef SIGN_DATA
-    uint8_t receivedHash[HASH_SIZE];
-    int receivedHashLen = checkSignature(extraData, extraDataLen, receivedHash, HASH_SIZE);
+    int receivedHashLen = checkSignature(extraData, extraDataLen, calculatedHash, calculatedHashLen);
 
     if(receivedHashLen < 0)
     {
         HANDLE_ERROR(ERROR_SIGNATURE, receivedHashLen);
     }
-
-#ifdef PRINT
-    printBuffer("RECV_HASH", receivedHash, receivedHashLen);
-#endif
-
 #else
     uint8_t* receivedHash = extraData;
     int receivedHashLen = extraDataLen;
-#endif
 
     if(receivedHashLen != calculatedHashLen)
     {
@@ -82,6 +75,7 @@ int main()
             HANDLE_ERROR(ERROR_HASH, -2);
         }
     }
+#endif
 
     processData(data, dataLen);
 

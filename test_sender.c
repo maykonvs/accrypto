@@ -10,9 +10,9 @@
 #endif
 
 #define DATA_SIZE 256
-#define HASH_SIZE   64
+#define HASH_SIZE   256
 #ifdef SIGN_DATA
-#define SIGNATURE_SIZE    128
+#define SIGNATURE_SIZE    256
 #endif
 
 int main()

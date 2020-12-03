@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <wolfssl/options.h>
 #include <wolfssl/wolfcrypt/rsa.h>
 
@@ -19,7 +20,7 @@ int sign(uint8_t* hash, size_t hashLen, uint8_t* out, size_t outLen)
     wc_RsaSetRNG(&key, &rng);
     wc_RsaPrivateKeyDecode(rsa_private_key, &idx, &key, sizeof(rsa_private_key));
 
-    int len = wc_RsaSSL_Sign(hash, hashLen, out, outLen, &key, &rng);
+    int len = wc_RsaSSL_Sign(hash, 32, out, outLen, &key, &rng);
 
     wc_FreeRsaKey(&key);
     wc_FreeRng(&rng);
@@ -45,11 +46,12 @@ int checkSignature(uint8_t* signature, size_t signatureLen, uint8_t* hash, size_
     printBuffer("RECV_HASH", receivedHash, receivedHashLen);
 #endif
 
-    if(receivedHashLen != hashLen)
-        return -1;
+    int len = hashLen;
+    if(receivedHashLen < hashLen)
+        len = receivedHashLen;
 
     int i;
-    for(i=0; i < hashLen; i++)
+    for(i=0; i < len; i++)
         if(receivedHash[i] != hash[i])
             return -2;
 

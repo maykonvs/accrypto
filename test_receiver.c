@@ -10,8 +10,8 @@
 #endif
 
 #define DATA_SIZE 256
-#define EXTRA_DATA_SIZE 128
-#define HASH_SIZE   64
+#define EXTRA_DATA_SIZE 512
+#define HASH_SIZE   128
 
 int main()
 {

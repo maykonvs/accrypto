@@ -149,5 +149,7 @@ $RECYCLE.BIN/
 
 # Arquivos do projeto
 
-# Pasta de saída gem5
+# Pastas de saída
 m5out/
+benchmarks/
+executables/

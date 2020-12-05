@@ -13,7 +13,7 @@ OUTPUTS=$(find $executables -type f -name "*.out")
 for entry in ${OUTPUTS[*]}; 
 do
     NAME=$(basename -s .out ${entry})
-    echo $GEM5_SIM -d $BENCHMARKS_FOLDER/$NAME $GEM5_SYSTEM --cpu="${GEM5_CPU}" $entry
+    $GEM5_SIM -d $BENCHMARKS_FOLDER/$NAME $GEM5_SYSTEM --cpu="${GEM5_CPU}" $entry
 done
 
 # ../gem5/build/ARM/gem5.opt ../gem5/configs/example/arm/starter_se.py --cpu="minor" test_receiver_sha256_wolfssl_ecc_secp256k1_wolfssl.out

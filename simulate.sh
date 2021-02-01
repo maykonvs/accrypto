@@ -3,12 +3,12 @@
 GEM5_FOLDER='../gem5'
 GEM5_SIM=${GEM5_FOLDER}/build/ARM/gem5.opt
 GEM5_SYSTEM=${GEM5_FOLDER}/configs/example/arm/starter_se.py
-GEM5_CPU='minor'
+GEM5_CPU='hpi'
 
 BENCHMARKS_FOLDER='benchmarks'
 
 OUTPUTS_FOLDER='executables'
-OUTPUTS=$(find $executables -type f -name "*.out")
+OUTPUTS=$(find $OUTPUTS_FOLDER -type f -name "*.out")
 
 for entry in ${OUTPUTS[*]}; 
 do

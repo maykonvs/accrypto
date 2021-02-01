@@ -1,11 +1,11 @@
 #!/bin/bash
 
-HASHS=('sha256_wolfssl' 'sha512_wolfssl' 'sha3_256_wolfssl' 'sha3_512_wolfssl')
+HASHS=('sha256_wolfssl' 'sha3_256_wolfssl')
 SIGNS=('rsa_wolfssl' 'ecc_secp256k1_wolfssl')
 
 COMPILER='arm-linux-gnueabihf-gcc'
 
-COMPILER_FLAGS='--static'
+COMPILER_FLAGS='--static -mfloat-abi=hard'
 
 LINKER_DEFINES=''
 HASH_LINKER_DEFINES=''
@@ -17,10 +17,8 @@ SIGN_LINKER_FLAGS='-lm -lpthread'
 
 OUTPUT_FOLDER='executables'
 
-# Verificando se existe a pasta de saída, se não cria ela.
-if [ ! -d "$OUTPUT_FOLDER" ]; then
-  mkdir $OUTPUT_FOLDER
-fi
+rm -rf $OUTPUT_FOLDER
+mkdir $OUTPUT_FOLDER
 
 # Compilando os testes somente com hash (sem assinatura)
 for I in ${HASHS[*]}; 

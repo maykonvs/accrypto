@@ -16,8 +16,9 @@ RUN make
 RUN make install
 RUN ldconfig
 
-WORKDIR /usr/local/src/gem5
-RUN svn export https://llvm.org/svn/llvm-project/test-suite/tags/RELEASE_390/final/SingleSource/Benchmarks/Stanford/ se-benchmark
+# Instalando o MCPaT
+WORKDIR /usr/local/src
+RUN git clone https://github.com/HewlettPackard/mcpat.git
 
 ENTRYPOINT bash
 

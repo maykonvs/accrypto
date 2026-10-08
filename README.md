@@ -1,123 +1,133 @@
-Projeto para teste comparativo de performance entre os métodos de criptografia e hash utilizados pelos blockchains genéricos mais populares.
+Project for comparative performance testing between the encryption and hashing methods used by the most popular generic blockchains.
 
-## Instalando o wolfssl
+## Installing wolfSSL
 
-Os algoritmos utilizados para comparação de performance entre os métodos de criptotrafia e hash são os disponíveis na biblioteca wolfssl. Portanto é necessário instalá-la, processo que é descrito em https://www.wolfssl.com/docs/wolfssl-manual/ch2/. Porém algumas configurações diferentes das padrões são necessárias, então siga os passos descritos na seção do sistema operacional que será utilizado:
+The algorithms used to compare the performance between the encryption and hash methods are those available in the wolfSSL library. Therefore, it is necessary to install it, a process that is described at https://www.wolfssl.com/docs/wolfssl-manual/ch2/. However, some configurations different from the defaults are required, so follow the steps described in the section for the operating system that will be used:
 
-### macOS e Linux
+### macOS and Linux
 
-1. Baixar o wolfssl:
+1. Download wolfSSL:
     1. http://wolfssl.com/wolfSSL/download/downloadForm.php;
-    1. Não precisa preencher o formulário, só escolher o pacote do wolfssl e clicar em "Download";
-1. Descompacte o arquivo baixado em uma pasta para bibliotecas, ex: libs:
-1. Navegue até a pasta;
-1. Configure a compilação do wolfssl habilitando as curvas customizadas do ECC, o koblitz (secp256k1) e a encriptação ECC;
+    1. There is no need to fill out the form, just choose the wolfSSL package and click "Download";
+1. Unzip the downloaded file into a libraries folder, e.g., libs:
+1. Navigate to the folder;
+1. Configure the wolfSSL build by enabling custom ECC curves, Koblitz (secp256k1), and ECC encryption;
     1. `./configure --enable-ecccustcurves --enable-eccencrypt CFLAGS=-DHAVE_ECC_KOBLITZ`
-1. Instale o wolfssl:
+1. Install wolfSSL:
     1. `make install`;
  
 ### Windows
 
-Ainda não testei o sistema no Windows portanto não tenho os passos de instalação nele.
+I haven't tested the system on Windows yet, so I don't have the installation steps for it.
 
-## Compilando e rodando os algoritmos de teste
+## Compiling and running the test algorithms
 
-Para compilar o rodar os algoritmos de teste basta seguir os passos para o sistema operacional que está sendo utilizado ou os passos para criar uma imagem e um container docker.
+To compile and run the test algorithms, simply follow the steps for the operating system being used or the steps to create a docker image and container.
 
-### macOS e Linux
+### macOS and Linux
 
 ```shell
 gcc <source.c> -lwolfssl -o <output.out>
 ./<output.out>
+
 ```
 
 ### Windows
 
-Ainda não testei este projeto no Windows, portanto não tenho o passo-a-passo para ele.
+I haven't tested this project on Windows yet, so I don't have the step-by-step for it.
 
 ### Docker
 
-Para o docker primeiro é necessário construir as imagens e os containers:
+For Docker, first you need to build the images and containers:
 
 ```shell
 docker build --tag <tag_img:tag_ver> .
 docker run -dit -v "$PWD":/usr/local/src/accrypto --name <container_name> <tag_img:tag_ver>
+
 ```
 
-Após isto é possível anexar um shell no container e então compilar os algoritmos. Para compilar os algoritmos de teste de hash (sha*.c) rode os comandos abaixo.
+After this, you can attach a shell to the container and then compile the algorithms. To compile the hash test algorithms (sha*.c), run the commands below.
 
 ```shell
 arm-linux-gnueabihf-gcc --static <source.c> -lwolfssl -o <output.out>
+
 ```
 
-Para compilar os algoritmos de encriptação (ecc*.c e rsa*.c) rode os comandos abaixo.
+To compile the encryption algorithms (ecc*.c and rsa*.c), run the commands below.
 
 ```shell
 arm-linux-gnueabihf-gcc --static <source.c> -lwolfssl -lm -lpthread -o <output.out>
+
 ```
 
-Após a compilação é possível rodar as simulações utilizando o gem5:
+After compiling, you can run the simulations using gem5:
 
 ```shell
 ../gem5/build/ARM/gem5.opt ../gem5/configs/example/arm/starter_se.py --cpu="minor" <output.out>
+
 ```
 
-Para fazer a simulação pegando os dados de benchmarkÇ
+To run the simulation and collect benchmark data:
 
 ```shell
 ../gem5/build/ARM/gem5.opt -d se_results/<output> ../gem5/configs/example/arm/starter_se.py --cpu="minor" <output.out>
+
 ```
 
-## Gerando as chaves
+## Generating the keys
 
-As chaves de (des)encriptação estão comitadas no repositório, porém é possível gerar novas chaves para fazer os testes dos algoritmos. Eu ainda não fiz uma forma automática de substituição das chaves e nem uma forma de passá-las por parâmetro, portanto o processo é manual, e acusará modificações nos arquivos do repositório, logo, após os testes, desfaça as modificações no git (`git checkout .`).
+The (de)encryption keys are committed in the repository, but it is possible to generate new keys to run the algorithm tests. I haven't implemented an automatic way to replace the keys or pass them as parameters yet, so the process is manual and will show changes in the repository files; therefore, after testing, undo the modifications in git (`git checkout .`).
 
-Está no planejamento fazer comandos de gerenciamento que possam gerar chaves e também fazer uma forma de passar por parâmetros de compilação quais chaves se deseja utilizar nos testes.
+It is planned to create management commands that can generate keys and also provide a way to pass which keys to use in the tests via compilation parameters.
 
-### Formato das chaves
+### Key formats
 
-É mostrado abaixo como gerar as chaves no formato "pem" e no formato "der", porém é necessário apenas o "der", que é de onde os bytes são pegos para serem colocados nos arrays dos headers (para mais detalhes veja a seção Headers). As chaves "pem" ficam para testes de outros algoritmos com outras bibliotecas, que utilizem esse formato.
+Below is shown how to generate the keys in "pem" and "der" formats. However, only "der" is necessary, which is where the bytes are taken from to be placed in the header arrays (for more details see the Headers section). The "pem" keys are kept for testing other algorithms with other libraries that use this format.
 
 ### RSA
 
-Os comandos abaixo geram as chaves no formato "pem".
+The commands below generate the keys in "pem" format.
 
 ```shell
 openssl genrsa -out private.pem 512
 openssl rsa -in private.pem -outform PEM -pubout -out public.pem
+
 ```
 
-Para convertê-las para o formato "der" basta rodar os comandos abaixo substituindo os nomes dos arquivos pelos gerados nos comandos anteriores.
+To convert them to "der" format, simply run the commands below, replacing the filenames with the ones generated in the previous commands.
 
 ```shell
 openssl rsa -inform pem -in private.pem -outform der -out private.der
 openssl rsa -inform pem -pubin -in public.pem -outform der -pubout -out public.der
+
 ```
 
 ### ECC
 
-Os comandos abaixo geram as chaves no formato "pem".
+The commands below generate the keys in "pem" format.
 
 ```shell
 openssl ecparam -name secp256k1 -genkey -out private.pem
 openssl ec -in private.pem -pubout -out public.pem
+
 ```
 
-Para convertê-las para o formato "der" basta rodar os comandos abaixo substituindo os nomes dos arquivos pelos gerados nos comandos anteriores.
+To convert them to "der" format, simply run the commands below, replacing the filenames with the ones generated in the previous commands.
 
 ```shell
 openssl ec -inform pem -in private.pem -outform der -out private.der
 openssl ec -inform pem -pubin -in public.pem -outform der -pubout -out public.der
+
 ```
 
-É importante observar que no caso do ECC são necessárias chaves públicas e privadas tanto para o elemento que está enviando a mensagem quanto para o elemento que está recebendo a mensagem, totalizando assim 4 chaves.
+It is important to note that in the case of ECC, public and private keys are required for both the element sending the message and the element receiving the message, totaling 4 keys.
 
 ### Headers
 
-Apenas gerar os arquivos chaves "der" não é o suficiente para os algoritmos passarem a utilizá-los. Agora é preciso pegar os bytes deles através de qualquer hex-editor e então copiá-los e colocá-los nos arrays específicos dentro dos headers (rsa_keys.h para os algoritmos de rsa e ecc_keys.h para os algoritmos de ecc).
+Just generating the "der" key files is not enough for the algorithms to start using them. Now it is necessary to extract their bytes using any hex editor, and then copy and paste them into the specific arrays within the headers (`rsa_keys.h` for RSA algorithms and `ecc_keys.h` for ECC algorithms).
 
-Este processo é feito manualmente.
+This process is done manually.
 
-### Verificação das chaves
+### Key verification
 
-Para verificar se as chaves são válidas pode-se compilar e rodar os testes rsa_keys_test.c e ecc_keys_test.c.
+To verify if the keys are valid, you can compile and run the `rsa_keys_test.c` and `ecc_keys_test.c` tests.
